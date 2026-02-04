@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora AutoCare | Professional Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div id="toast-container"></div>
+
+        <section id="view-auth" class="view active">
+            <div class="auth-overlay">
+                <div class="auth-card">
+                    <div class="auth-left">
+                        <div class="brand-big">VELORA</div>
+                        <p>Eco-Friendly Precision. <br>Exquisite Care.</p>
+                    </div>
+                    <div class="auth-right">
+                        <form id="auth-form">
+                            <h2 id="auth-title">Welcome Back</h2>
+                            <div class="input-wrap" id="reg-name-wrap" style="display:none;">
+                                <label>Full Name</label>
+                                <input type="text" id="reg-name" placeholder="John Doe">
+                            </div>
+                            <div class="input-wrap">
+                                <label>Email Address</label>
+                                <input type="email" id="auth-email" required placeholder="user@velora.com">
+                            </div>
+                            <div class="input-wrap">
+                                <label>Password</label>
+                                <input type="password" id="auth-pass" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" id="btn-auth-submit" class="primary-btn">Sign In</button>
+                            <div class="auth-switcher">
+                                <span id="switch-text">New to Velora?</span> 
+                                <a href="#" id="auth-toggle">Create Account</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-dashboard" class="view">
+            <header class="navbar">
+                <div class="container nav-flex">
+                    <div class="logo">VELORA <span>AUTOCARE</span></div>
+                    <div class="nav-tools">
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Search products..." onkeyup="filterItems()">
+                        </div>
+                        <div class="cart-btn" onclick="switchView('view-cart')">
+                            <div class="cart-icon">🛒</div>
+                            <div class="cart-data">
+                                <span id="cart-count">0 Items</span>
+                                <span id="cart-total">₹0</span>
+                            </div>
+                        </div>
+                        <button class="signout-btn" onclick="handleLogout()">Sign Out</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dash-layout">
+                <aside class="pkg-sidebar">
+                    <h2 class="title-line">Service Packages</h2>
+                    <div id="package-list"></div>
+                </aside>
+
+                <section class="catalog-main">
+                    <h2 class="title-line">Product Catalog</h2>
+                    <div id="product-catalog"></div>
+                </section>
+            </main>
+        </section>
+
+        <section id="view-cart" class="view">
+            <header class="navbar">
+                <div class="container nav-flex">
+                    <button class="back-btn" onclick="switchView('view-dashboard')">← Back to Catalog</button>
+                    <h1>Order Summary</h1>
+                </div>
+            </header>
+            <div class="container cart-layout">
+                <div class="cart-items card">
+                    <table id="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-body"></tbody>
+                    </table>
+                    <div id="empty-state" style="display:none;">
+                        <h3>Your cart is empty.</h3>
+                        <button class="primary-btn" onclick="switchView('view-dashboard')" style="width:200px; margin-top:20px;">Start Shopping</button>
+                    </div>
+                </div>
+                <div class="cart-summary card">
+                    <h3>Billing Details</h3>
+                    <div class="bill-row"><span>Subtotal:</span> <span id="bill-sub">₹0</span></div>
+                    <div class="bill-row"><span>GST (18%):</span> <span id="bill-tax">₹0</span></div>
+                    <div class="bill-row total"><span>Total:</span> <span id="bill-total">₹0</span></div>
+                    <button class="primary-btn checkout" onclick="confirmBooking()">Confirm Order</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
